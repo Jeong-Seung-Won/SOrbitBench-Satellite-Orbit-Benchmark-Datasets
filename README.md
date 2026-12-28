@@ -1,126 +1,22 @@
-# Toward Data-Driven Satellite Orbit Prediction: A Dataset and Method Survey for Multi-Regime Satellites
-
-This repository provides the TLE dataset used in our paper. Observation and Precise Ephemeris data are available via the links below and can be downloaded separately.
-
----
-
-## Directory Structure
-
-```
-dataset/
-├── TLE/                        
-│   ├── TERRA.tle
-│   ├── QuakeSat.tle
-│   ├── Pegasus.tle
-│   ├── Haiyang-2A.tle
-│   ├── Envisat.tle
-│   ├── ERS-2.tle
-│   ├── Technosat.tle
-│   ├── Iridium-7.tle
-│   ├── Iridium-118.tle
-│   ├── NOAA-15.tle
-│   ├── NOAA-16.tle
-│   ├── BeiDou-2.tle
-│   ├── Cryosat-2.tle
-│   ├── TerraSAR-X.tle
-│   ├── TanDEM-X.tle
-│   ├── Jason-3.tle
-│   ├── PAZ.tle
-│   ├── Sentinel-6A.tle
-│   ├── LAGEOS-1.tle
-│   ├── LAGEOS-2.tle
-│   ├── Larets.tle
-│   ├── Stella.tle
-│   ├── Blits.tle
-│   ├── Starlette.tle
-│   ├── Lares.tle
-│   ├── Ajisai.tle
-│   ├── Beacon-C.tle
-│   ├── Etalon-1.tle
-│   ├── Etalon-2.tle
-│   ├── Swarm-A.tle
-│   ├── Swarm-B.tle
-│   ├── Swarm-C.tle
-│   ├── GRACE-C.tle
-│   ├── GRACE-D.tle
-│   ├── GRACE-FO-C.tle
-│   ├── GRACE-FO-D.tle
-│   ├── Sentinel-3A.tle
-│   ├── Sentinel-3B.tle
-│   ├── Galileo-101.tle
-│   ├── Galileo-203.tle
-│   ├── Galileo-206.tle
-│   ├── Elsa-D-CHS.tle
-│   ├── Elsa-D-T.tle
-│   ├── Elsa-D-TGT.tle
-│   ├── Starlink-1008.tle
-│   ├── Starlink-1270.tle
-│   ├── Starlink-30506.tle
-│   ├── GLONASS/
-│   │   ├── GLONASS-041.tle
-│   │   ├── GLONASS-095.tle
-│   │   └── ... (43 satellites)
-│   ├── Westford-Needles/
-│   │   ├── westford_needles_602.tle
-│   │   ├── westford_needles_628.tle
-│   │   └── ... (multiple objects)
-│   └── Intelsat/
-│       ├── intelsat_1317.tle
-│       ├── intelsat_2514.tle
-│       └── ... (142 satellites)
-└── 
-```
-
----
-
-## TLE Data
-
-**Source:** [Space-Track.org](https://www.space-track.org)  
-**Period:** 2004-01-01 ~ 2026-04-30  
-**Format:** Two-Line Element (TLE), ordered by epoch ascending  
-
-TLE files are provided directly in this repository. Each `.tle` file contains the full history of a satellite over the above period.
-
----
-
-## Observation Data (SLR Full-Rate CRD)
-
-Observation data consists of Satellite Laser Ranging (SLR) full-rate Consolidated Ranging Data (CRD) files. Download from the following sources:
-
-**SLR CRD (CDDIS):**  
-https://cddis.nasa.gov/archive/slr/data/fr_crd/
-
-**GPS Observation:**  
-https://www.earthdata.nasa.gov/data/space-geodesy-techniques/gnss/data-products-holdings
-
----
-
-## Precise Ephemeris Data
-
-Precise orbit ephemeris products must be downloaded from the following sources:
-
-| Satellite | Source | Link |
-|-----------|--------|------|
-| Sentinel-3A/B, Sentinel-6A | Copernicus Data Space (CDSE) | https://documentation.dataspace.copernicus.eu/Data/SentinelMissions/Sentinel3.html#sentinel-3-precise-orbit-determination-pod-products |
-| GRACE, GRACE-FO | NASA PO.DAAC | https://podaac.jpl.nasa.gov/cloud-datasets |
-| Swarm-A/B/C | ESA Swarm DISC | https://swarm-diss.eo.esa.int/# |
-| PAZ | ESA Earth Online | https://earth.esa.int/eogateway/catalog/paz-esa-archive |
-
-
-## License
-
-TLE data sourced from [Space-Track.org](https://www.space-track.org) is subject to Space-Track's terms of use. Users must agree to Space-Track's terms before accessing or redistributing TLE data.  
-Observation and Precise Ephemeris data are subject to the terms of their respective providers (NASA, ESA, Copernicus).
-=======
 # SOrbitBench
 
 Official repository for **“SOrbitBench: A Large-Scale Multi-Regime Benchmark and Evaluation Pipeline for Satellite Orbit Prediction.”**
 
 This repository provides a sample subset of SOrbitBench, a large-scale satellite orbit benchmark dataset constructed from Two-Line Element (TLE) data across seven orbital regimes, propagated using high-fidelity propagators such as Orekit or SDP4.
 
-The full benchmark dataset and evaluation pipeline are described in the paper. Due to distribution constraints, only a representative sample is publicly available in this repository.
+The full dataset is about 3.5 TB, so only a sample is published here. It holds 14 satellites, two chosen at random from each of the seven regimes, with every available segment of each one. After the paper is accepted, we plan to release the full dataset on Dataverse with access for research and education.
 
-Due to the large size of our dataset of 3.5TB, we are providing you with the sample dataset which provides insights of our full dataset. The sample dataset was constructed by randomly selecting 2 satellites per orbital regime (14 satellites in total across 7 regimes), with all available part files included for each selected satellite. when our paper gets accpeted we will publish the whole dataset in the dataverse webpage with restricted access provided only for research and education purposes.
+## Sample contents
+
+| Regime | Satellites (NORAD ID) | Interpolated segments | Cleaned segments |
+|---|---|---:|---:|
+| LEO | COSMOS 1998 (19789), MIRATA (43015) | 11 | 6 |
+| MEO | O3B FM11 (40349), O3B FM15 (43231) | 135 | 127 |
+| NSO | COSMOS 1989 / ETALON 1 (19751), COSMOS 2374 / GLONASS (26566) | 317 | 293 |
+| GEO | AT&T T-16 (44333), SIRIUS 2 / GE-1E (25049) | 302 | 302 |
+| IGO | SDO (36395), SHIYAN 29 (65486) | 211 | 206 |
+| EGO | CHINASAT 20 (28082), RADUGA 1-1 (20083) | 408 | 406 |
+| HAO | IBEX (33401), OPS 3674 / VELA 4 (837) | 52 | 7 |
 
 ## Directory Structure
 
@@ -160,7 +56,7 @@ src/
 
 ## Data Format
 
-Each `.npy` file contains a `(N, 6)` float64 NumPy array with the following columns:
+Each trajectory file, `<satellite>_<NORAD ID>_part_<k>.npy`, contains a `(N, 6)` float64 NumPy array with the following columns:
 
 | Index | Variable | Unit |
 |-------|----------|------|
@@ -170,6 +66,25 @@ Each `.npy` file contains a `(N, 6)` float64 NumPy array with the following colu
 | 3 | vx | km/s |
 | 4 | vy | km/s |
 | 5 | vz | km/s |
+
+Every segment outside LEO has a matching `_epochs_ms.npy` file with the `N` timestamps as `int64` Unix time in milliseconds. `src/Original/` holds one CSV per satellite with the raw TLE lines and the orbital elements parsed from them.
+
+```python
+import numpy as np
+
+folder = "src/Cleaned/HAO/"
+states = np.load(folder + "IBEX_33401_part_163.npy")                            # (4301, 6)
+epochs = np.load(folder + "IBEX_33401_part_163_epochs_ms.npy").astype("datetime64[ms]")
+position_km, velocity_km_s = states[:, :3], states[:, 3:]
+```
+
+The files take about 3 GB. To download one regime only:
+
+```bash
+git clone --filter=blob:none --sparse https://github.com/Jeong-Seung-Won/SOrbitBench-Satellite-Orbit-Benchmark-Datasets.git
+cd SOrbitBench-Satellite-Orbit-Benchmark-Datasets
+git sparse-checkout set src/Cleaned/LEO
+```
 
 ## Orbital Regimes
 
@@ -182,4 +97,11 @@ Each `.npy` file contains a `(N, 6)` float64 NumPy array with the following colu
 | IGO | Inclined Geosynchronous Orbit | ~35,786 km, i > 1° |
 | EGO | Extended Geostationary Orbit | > 35,786 km |
 | HAO | High Altitude Orbit | > 35,786 km |
->>>>>>> 6713567e0908955afb4a51421358563ea8b2508a
+
+## Additional TLE histories
+
+`TLE/` holds the 250 TLE histories from our survey in IEEE Access. They are documented in the [survey repository](https://github.com/Jeong-Seung-Won/-IEEE-Access-Toward-Data-Driven-Satellite-Orbit-Prediction).
+
+## License
+
+The [MIT License](LICENSE) covers the original material in this repository. The TLE data come from [Space-Track.org](https://www.space-track.org) and remain subject to its user agreement. Cite Space-Track.org as the source when you use or share them.
